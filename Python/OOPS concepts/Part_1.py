@@ -79,7 +79,7 @@ We can access the static variables either by using the class name or using objec
 but it is recommended to use classname .
 
 eg: <class_name>.<var_name>
-"""
+
 class student:
     x=12345
     def __init__(self,name,marks,rollno): #Constructor
@@ -87,10 +87,15 @@ class student:
         self.marks=marks
         self.rollno=rollno
 
+    def m1(self):
+        self.c=200
+        Student.E=877
+
     def talk(self):                       #Instance/Object method
         print("Hello I am : ",self.name)
         print("My rollno is : ",self.rollno)
         print("I have obtained ",self.marks," marks.")
+        self.m1()
 
     @classmethod
     def m1(cls):
@@ -113,3 +118,114 @@ print("+++++++++++ Static Variables of class student+++++++++++++")
 print(student.x)
 print(S1.x)
 print(S2.x)
+
+#How we can change static variables value
+
+We can change the value of the static variable by using classname .
+
+
+class test:
+    a=10
+    b=100
+
+    def m1(self):
+        self.a=20
+        print(test.b,id(test.a))
+        test.b=444
+
+t1=test()
+t1.m1()
+
+print(test.a,id(test.a))
+print(t1.a,id(t1.a))
+print(test.b,id(test.b))
+
+#Methods : Instance methods , Class methods , Static Methods
+#Instnace Methods :
+# Setter and Getter Methods
+# Setter method is used to set the values to the instance variables
+# Getter method is used to get the values of the Instance variable .
+
+#Syntax for Setter emthod :
+def setVariable(self,variable):
+    self.variable=variable
+
+#Syntax for Getter emthod :
+def getVariable(self):
+    return self.variable
+
+class employee:
+    x=10
+
+    def setName(self,name):
+        self.name=name
+
+    def getName(self):
+        return self.name
+
+    def setEmail(self, Email):
+        self.Email = Email
+
+    def getEmail(self):
+        return self.Email
+
+    def setPassword(self, Password):
+        self.Password = Password
+
+    def getPassword(self):
+        return self.Password
+
+n=int(input("Enter no. of employee : "))
+
+for i in range(n):
+    emp=employee()
+    emp.setName(input("Enter Name : "))
+    emp.setEmail(input("Enter Email : "))
+    emp.setPassword(input("Enter Password : "))
+    print("***************************************************")
+    print(emp.getName())
+    print(emp.getEmail())
+    print(emp.getPassword())
+    print("***************************************************")
+
+Class Methods :
+
+Inside this method , if we are using only the class variables (i.e. static variables), then such type of methods are called Class Methods .
+
+We can declare a class method explicitly by using a @classmethod decorator.
+
+Whenever we are declaring a class method we should provide cls as a default variable .
+
+We can call the class method by using a class name or object reference variable .
+
+
+
+class test:
+    count = 0
+    def __init__(self):
+        test.count+=1
+
+    @classmethod
+    def no_of_obj(cls):
+        print("The number of objects created are : ",cls.count)
+
+t1=test()
+t2=test()
+t3=test()
+t4=test()
+t5=test()
+test.no_of_obj()
+
+#Static Methods :
+
+In general , these methods we call it as utility methods .
+
+Inside these methods , we won't use any instance or class variables .
+
+Here , we will not provide self or cls argument at the time of declaration .
+
+We can declare a static method explicitly by using a @staticmethod decorator .
+
+We can access the static methods using class_name or object reference variable .
+
+"""
