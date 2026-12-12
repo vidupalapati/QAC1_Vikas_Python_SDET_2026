@@ -609,6 +609,23 @@ equal to the original number
 n=int(input("Enter a number of rows: "))
 for i in range(n):
    print("*"*n)
+"""
+#program 44 - WAP to count the number of objects created for a class
+class test:
+    count = 0
+    def __init__(self):
+        test.count+=1
+
+    @classmethod
+    def no_of_obj(cls):
+        print("The number of objects created are : ",cls.count)
+
+t1=test()
+t2=test()
+t3=test()
+t4=test()
+t5=test()
+test.no_of_obj()
 
 
 
