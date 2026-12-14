@@ -227,5 +227,98 @@ Here , we will not provide self or cls argument at the time of declaration .
 We can declare a static method explicitly by using a @staticmethod decorator .
 
 We can access the static methods using class_name or object reference variable .
-
 """
+import time
+
+
+#Inner class : Passing members of one class inside another class .
+#
+# class employee:
+#     def __init__(self,e_name,e_no,e_salary):
+#         self.e_name=e_name
+#         self.e_no=e_no
+#         self.e_salary=e_salary
+#
+#     def display(self):
+#         print("Employee name : ",self.e_name)
+#         print("Employee number : ",self.e_no)
+#         print("Employee salary : ",self.e_salary)
+#
+# class test:
+#     def modify(emp):
+#         emp.e_salary=emp.e_salary+9000
+#         emp.display()
+#
+# e=employee("Vikas",552039,90000)
+# e.display()
+# test.modify(e)
+
+#inner class
+#sometimes we need to declare class inside another class
+
+# class University:
+#     def __init__(self):
+#         print("This is University Object creation")
+#
+#     class College:
+#         def __init__(self):
+#             print("This is College Object creation")
+#
+#         class Department:
+#             def __init__(self):
+#                 print("This is Department Object creation")
+#
+#             def m1(self):
+#                 print("This is m1 method of department class")
+#
+# #Approach-1
+# u=University()
+# c=u.College()
+# d=c.Department()
+#
+# #Approach-2
+# University().College().Department().m1()
+
+#Destructor
+
+#Example-1
+# class test:
+#     def __init__(self):
+#         print("This is test Object creation")
+#
+#     def __del__(self):
+#         print("Full fill last wish and perform cleanup activity.")
+#
+# t1=test()
+# t1=None
+# time.sleep(5)
+# print("End of application")
+
+#example-2
+# class test:
+#     def __init__(self):
+#         print("This is test Object creation and constructor execution")
+#
+#     def __del__(self):
+#         print("This is onject deletion and destructor execution")
+#
+# list=[test(),test(),test(),test()]
+# del list
+# time.sleep(5)
+# print("End of application")
+
+#WAP to find the number of references of an object
+import sys
+class demo:
+    pass
+
+t1=demo()
+t2=t1
+t3=t1
+t4=t1
+t5=t1
+print(sys.getrefcount(t1))
+
+#When we look at the program , we see 5 reference variables which are visible (t1 to t5)
+#but the output shows 6 which means in python every object internally maintains a default reference variable as self
+
