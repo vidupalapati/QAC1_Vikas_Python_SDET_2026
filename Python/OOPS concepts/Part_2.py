@@ -62,7 +62,7 @@ child.m2()
 child.m3()
 
 #IS-A relationship vs HAS-A relationship
-"""
+
 class car:
     def __init__(self,name,model,color):
         self.name=name
@@ -105,6 +105,103 @@ e.work()
 e.eatDrink()
 e.empInfo()
 
+#Ty[pes of Inhetitance
 
+#1. Single inheritance : The concept of inheriting the properties from once
+    class to another class is known as single inheritance.
 
+class P:
+    def m1(self):
+        print("Parent class method")
+
+class C(P):
+    def m2(self):
+        print("Child class method")
+
+c=C()
+c.m1()
+c.m2()
+
+#2. Multilevel Inheritance : The concept of inheriting the properties from
+    multiple classes to single class with the concept of one after another.
+
+class P:
+    def m1(self):
+        print("Parent class method")
+
+class C(P):
+    def m2(self):
+        print("Child class method")
+
+class GC(C):
+    def m3(self):
+       print("Grand Child class method")
+
+c=GC()
+c.m1()
+c.m2()
+c.m3()
+
+#Hierarchical Inheritance : The concept of inheriting properties from one class
+into multiple classes which are present in the same level is known as
+hierarchical Inheritance .
+
+class P:
+    def m1(self):
+        print("Parent class method")
+
+class C1(P):
+    def m2(self):
+        print("Child 1 class method")
+
+class C2(P):
+    def m3(self):
+       print("Child 2 class method")
+
+c=C1()
+c.m1()
+c.m2()
+c1=C2()
+c1.m1()
+c1.m3()
+
+#Multiple Inheritance : The concept of inheriting the properties from multiple
+classes into single class at a time is known as Multiple Inheritance .
+
+class P1:
+    def m1(self):
+        print("Parent 1 class method")
+
+class P2:
+    def m2(self):
+        print("Parent 2 class method")
+
+class C(P1,P2):
+    def m3(self):
+       print("Child class method")
+
+c=C()
+c.m1()
+c.m2()
+c.m3()
+
+#Hybrid Inheritance : It is a combination of Single , Multi-level , Hierarchical
+Multiple Inheritance is known as Hybrid Inheritance .
+
+#Method Resolution Order (MRO) :
+#Formula ==> MRO(X) = X+merge(MRO(p1),MRO(p2)......MRO(pn))
+
+class A: pass
+class B(A): pass
+class C(A): pass
+class D(B,C): pass
+
+print(A.mro())
+print(B.mro())
+print(C.mro())
+print(D.mro())
+
+#super() Method : 	super() is a built-in method which is used to call super class constructors , variables and methods from the child class .
+
+"""
 
