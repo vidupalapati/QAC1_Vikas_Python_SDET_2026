@@ -70,7 +70,8 @@ class car:
         self.color=color
 
     def getInfo(self):
-        print("Car name :{} /n Model : {} /n Color : {}".format(self.name,self.model,self.color))
+        print("Car name :{} /n Model : {} /n Color : {}"
+        .format(self.name,self.model,self.color))
 
 class person:
     def __init__(self,name,age):
@@ -201,7 +202,75 @@ print(B.mro())
 print(C.mro())
 print(D.mro())
 
-#super() Method : 	super() is a built-in method which is used to call super class constructors , variables and methods from the child class .
+#super() Method : 	super() is a built-in method which is used to call super
+class constructors , variables and methods from the child class .
 
 """
+class parent:
+    def __init__(self):
+        print("Parent constructor")
 
+    def m1(self):
+        print("Parent class instance method")
+
+    @classmethod
+    def m2(cls):
+        print("Parent class class method")
+
+    @staticmethod
+    def m3():
+        print("Parent class static method")
+
+class child(parent):
+
+    # How to call super class members in child class constructor ?
+    def __init__(self):
+        super().__init__()
+        super().m1()
+        super().m2()
+        super().m3()
+
+    # How to call super class members in child class Instance method ?
+    def m1(self):
+        super().__init__()
+        super().m1()
+        super().m2()
+        super().m3()
+
+    # From child class class method we cannot access parent class instance
+    # methods and constructor by using the super() directly (Indirectly it is
+    # possible .
+
+    @classmethod
+    def m2(cls):
+        #super().__init__()
+        #super().m1()
+        #Indirectly we can call above commented methods and constructor
+        super(child,cls).__init__(cls)
+        super(child,cls).m1(cls)
+        super().m2()
+        super().m3()
+
+    # From child class static method we are not allowed to use super() method
+    # directly but it is possible in special way .
+
+    @staticmethod
+    def m3():
+        # super().__init__() ==> INVALID
+        # super().m1() ==> INVALID
+        # super().m2() ==> INVALID
+        # super().m3() ==> INVALID
+        super(child,child).__init__(child)
+        super(child,child).m1(child)
+        super(child,child).m2()
+        super(child,child).m3()
+
+print("***************************************************")
+C=child()
+print("***************************************************")
+C.m1()
+print("***************************************************")
+C.m2()
+print("***************************************************")
+C.m3()
+print("***************************************************")
