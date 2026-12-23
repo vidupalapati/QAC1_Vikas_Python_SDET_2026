@@ -66,17 +66,6 @@ print(login.__password)
 print(login._environment)
 """
 
-#Array
-
-#It is a collection of Data , In python we do not have specific concept of
-# Array but we can achieve using List datatype .
-
-#Another way we can achieve it is using NumPy Arrays ,which is a part of
-# NumPy Module .
-
-import numpy as np
-a=np.array([1,2,3,4,5])
-print(a,type(a))
 
 
 
