@@ -1,0 +1,7 @@
+{
+  'employee_id' : 101,
+  'employee_name' : 'Vikas',
+  'employee_role' : 'QA Engineer',
+  'employee_salary' : 60000,
+  'skills' : ["Manual","Python","Playwright"]
+ }
